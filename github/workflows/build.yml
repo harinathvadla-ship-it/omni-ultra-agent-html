@@ -1,0 +1,21 @@
+name: Mobile-APK-Compiler
+on:
+  repository_dispatch:
+    types: [build_apk]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+      - name: Inject User HTML
+        run: echo "${{ github.event.client_payload.html_content }}" > index.html
+      # This part assumes you have a basic Android project structure in the repo
+      - name: Build APK
+        run: bash ./gradlew assembleDebug
+        
